@@ -25,7 +25,7 @@ const open = ref(false)
         <NuxtLink to="/jeux" @click="open = false">Nos jeux</NuxtLink>
         <NuxtLink to="/a-propos" @click="open = false">Le studio</NuxtLink>
         <a
-          href="https://www.tiktok.com/@REMPLACE_TON_PSEUDO"
+          href="https://www.tiktok.com/@theblackbowstudio"
           target="_blank"
           rel="noopener"
           class="nav-devlog"
