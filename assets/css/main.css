@@ -1,0 +1,197 @@
+/* ============================================
+   THE BLACKBOW — Design System
+   Noir profond + vert fluo, ambiance HUD gaming
+   ============================================ */
+
+:root {
+  --bg: #050805;
+  --bg-raised: #0a120a;
+  --bg-panel: #0d160dcc;
+  --line: #1a2e1a;
+  --neon: #39ff14;
+  --neon-soft: #39ff1440;
+  --neon-dim: #123d12;
+  --violet: #b84dff;
+  --amber: #ffc94d;
+  --text: #d7e8d4;
+  --muted: #7ea07a;
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Grille de fond façon radar */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--neon-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--neon-soft) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.12;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+}
+
+/* Scanlines CRT subtiles */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    0deg, transparent 0px, transparent 3px, #00000022 3px, #00000022 4px
+  );
+  opacity: 0.35;
+}
+
+main { position: relative; z-index: 1; }
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Typographie ---------- */
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+.eyebrow::before { content: '// '; color: var(--muted); }
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0.4rem 0 1rem;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  padding: 0.85rem 1.8rem;
+  border: 1px solid var(--neon);
+  color: var(--neon);
+  background: transparent;
+  position: relative;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.btn:hover, .btn:focus-visible {
+  background: var(--neon);
+  color: #031003;
+  box-shadow: 0 0 24px var(--neon-soft), 0 0 60px var(--neon-soft);
+}
+.btn--ghost { border-color: var(--line); color: var(--text); }
+.btn--ghost:hover, .btn--ghost:focus-visible {
+  border-color: var(--violet);
+  background: transparent;
+  color: var(--violet);
+  box-shadow: 0 0 24px #b84dff33;
+}
+.btn:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+
+/* ---------- Panneaux HUD ---------- */
+.hud-panel {
+  position: relative;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  padding: 1.6rem;
+  backdrop-filter: blur(6px);
+}
+.hud-panel::before, .hud-panel::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--neon);
+  transition: width 0.25s, height 0.25s;
+}
+.hud-panel::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.hud-panel::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+.hud-panel:hover::before, .hud-panel:hover::after { width: 32px; height: 32px; }
+
+/* ---------- Animations ---------- */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.6; }
+  94% { opacity: 1; }
+  97% { opacity: 0.8; }
+}
+@keyframes pulse-glow {
+  0%, 100% { text-shadow: 0 0 12px var(--neon-soft), 0 0 40px var(--neon-soft); }
+  50% { text-shadow: 0 0 20px var(--neon), 0 0 70px var(--neon-soft); }
+}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes arrow-fly {
+  0% { transform: translateX(-120%); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateX(1200%); opacity: 0; }
+}
+
+.reveal { opacity: 0; transform: translateY(28px); }
+.reveal.is-visible { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+
+.cursor-blink { animation: blink 1s steps(1) infinite; color: var(--neon); }
+
+/* Barre de progression style jeu */
+.progress-track {
+  height: 10px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-dim), var(--neon));
+  box-shadow: 0 0 12px var(--neon-soft);
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Accessibilité : mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+::selection { background: var(--neon); color: #031003; }
