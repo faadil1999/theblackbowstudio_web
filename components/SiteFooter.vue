@@ -10,7 +10,7 @@
       </div>
       <nav class="footer-links" aria-label="Liens du pied de page">
         <a href="https://faadil1999.itch.io/fruitadventure" target="_blank" rel="noopener">itch.io ↗</a>
-        <a href="https://www.tiktok.com/@REMPLACE_TON_PSEUDO" target="_blank" rel="noopener">TikTok ↗</a>
+        <a href="https://www.tiktok.com/@theblackbowstudio" target="_blank" rel="noopener">TikTok ↗</a>
         <NuxtLink to="/jeux">Nos jeux</NuxtLink>
         <NuxtLink to="/a-propos">Le studio</NuxtLink>
       </nav>
